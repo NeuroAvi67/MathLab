@@ -1,4 +1,4 @@
-name: Deploy Mathematics Lab to GitHub Pages
+name: Deploy Mathematics Lab 2.0 to GitHub Pages
 
 on:
   push:
@@ -24,16 +24,18 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: "20"
-          cache: "npm"
+          node-version: "22"
 
       - name: Install dependencies
-        run: npm ci
+        run: npm install
 
-      - name: Run mathematical engine unit tests
-        run: npx tsx --test src/math/mathEngines.test.ts
+      - name: Typecheck application
+        run: npm run lint
 
-      - name: Build production bundle
+      - name: Run mathematical engine & solution verifier tests
+        run: npx tsx --test src/math/mathEngines.test.ts src/math/examEngines.test.ts src/math/solutionVerifier.test.ts
+
+      - name: Build production static bundle
         run: npm run build
 
       - name: Upload GitHub Pages artifact

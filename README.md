@@ -1,19 +1,15 @@
-# Mathematics Lab
+# Mathematics Lab 2.0 — DAV & NCERT Interactive Learning Ecosystem
 
-An interactive NCERT/CBSE Class 1–8 mathematics learning and exploration laboratory built with React, TypeScript, Vite, Tailwind CSS, KaTeX, and Recharts. Designed so students can **see, manipulate, experiment with, and understand why** every mathematical formula works.
+An interactive **DAV + NCERT** Class 1–8 mathematics learning, solution, and examination platform built with React, TypeScript, Vite, Tailwind CSS, KaTeX, and Recharts. Designed so students can **see, manipulate, experiment with, and understand why** every mathematical rule works.
 
 ## Core Modules
 
-1. **Dashboard** — Class 1–8 selector, Mathematical Search Engine, Daily Challenge, XP/Accuracy metrics, and Weak Concept Identification.
-2. **Explore Mathematics** — All 7 NCERT/CBSE curriculum pillars (Number System, Algebra, Geometry, Triangles, Mensuration, Data & Probability, Commercial Math) with interactive mini-labs and 3-level (**Simple / Visual / Deep**) solution explainers.
-3. **Algebra Lab** — Interactive Algebra Tiles (`2x + 3x + 4`), Balance Scale Equation Solver (`2(x + 3) = 14`, variables on both sides), Distributive Area Model, and Substitution Patterns.
-4. **Geometry Lab** — Draggable Rays & Angles protractor, Parallel Lines & Transversals, Polygons, Circles, and Mirror Symmetry.
-5. **Triangle Explorer** — Live draggable triangle vertices with instant classification, Triangle Inequality verification, Exterior Angle toggle, Pythagorean visual squares, and an interactive **180° Parallel-Line Proof Slider**.
-6. **Graphing & Data Lab** — Coordinate function plotter (`y = 2x + 1`, parabolas, absolute value), editable Bar/Line/Pie/Pictograph charts with live Mean/Median/Mode, and a Marble Jar Probability Simulator.
-7. **Mensuration Lab** — Dynamic 2D & 3D shapes (Rectangle, Square, Triangle, Circle sector rearrangement, Cube, Cuboid, Cylinder) with live dimension sliders.
-8. **Shortcut Lab** — Mental math tricks paired with algebraic proofs, usage conditions, limitations (*when NOT to use*), and practice challenges.
-9. **Practice Arena & Mistake Detection Engine** — Deterministic step-by-step evaluator that diagnoses *why* an answer is wrong (distributive omission, combining unlike terms, sign flips, BODMAS, fraction denominators, missing `½` in triangles, unit mismatches) and prompts for working when steps are ambiguous.
-10. **Progress Dashboard** — Persistent `localStorage` tracking of XP, streaks, topic accuracy charts, detected mistake patterns, and achievements.
+1. **Dashboard** — Class 1–8 selector, Mathematical & Textbook Search Engine, Daily Challenge, XP/Accuracy metrics, and Weak Concept Identification.
+2. **Learn Mathematics** — 7 learning modes (*Manipulation*, *What-If Lab*, *Visual Proof*, *Challenge*, *Mistake Simulation*, *Real-World*, *Compare Methods*).
+3. **DAV & NCERT Textbooks (Classes 1–8)** — Complete edition-organized chapter structure, 10-part solutions, Full-Marks exam presentation with suggested marking schemes, **ASK Tutor (Understand Any Step)** with 6 explanation modes and interactive visuals, step-wise working mistake analyzer, related practice, persistent bookmarks/notes, and local PDF/image uploads.
+4. **Interactive Labs** — Algebra Lab, Geometry Lab, Triangle Explorer (`180°` parallel-line slider & Pythagoras), Graphing & Data Lab, and Mensuration Lab.
+5. **Examination Questions & Examination Centre** — 14 CBSE/DAV question formats, 7 preset timed exam modes, 4-state question palette, and post-exam weakness insights.
+6. **Practice Arena, Shortcut Lab & My Performance** — Randomized practice, mental math proofs (*when to use / when NOT to use*), and persistent `localStorage` mastery analytics.
 
 ## Local Development
 
@@ -22,23 +18,39 @@ npm install
 npm run dev
 ```
 
-Run deterministic math engine unit tests:
+Run typecheck and deterministic math engine unit tests:
 
 ```bash
-npx tsx --test src/math/mathEngines.test.ts
+npm run lint
+npx tsx --test src/math/mathEngines.test.ts src/math/examEngines.test.ts src/math/solutionVerifier.test.ts
 ```
 
-## GitHub Pages Deployment
+## GitHub Pages Deployment (`NeuroAvi67/MathLab`)
 
-This project is pre-configured for zero-config static hosting on GitHub Pages:
+This repository is pre-configured for automated static deployment to **`https://neuroavi67.github.io/MathLab/`**:
 
-- `vite.config.ts` sets `base: './'` for relative asset resolution under any repository subpath (`https://<user>.github.io/<repo>/`).
-- `src/App.tsx` uses hash-based routing (`#/triangle-explorer`, `#/algebra-lab`, etc.) so browser refreshes never 404 on static hosts.
-- `.github/workflows/deploy.yml` automatically runs unit tests, builds `dist/`, and deploys to GitHub Pages on every push to `main`.
+- `vite.config.ts` sets `base: './'` for relative asset paths under `/MathLab/`.
+- `src/App.tsx` uses hash-based routing (`#/ncert-textbooks`, `#/dav-textbooks`, `#/exam-centre`, etc.) so refreshes never 404.
+- `.github/workflows/deploy.yml` runs typecheck, all unit tests, and `npm run build`, then publishes `./dist` via GitHub Actions.
 
-### Setup Steps on GitHub
+### Push & Publish Steps
 
-1. Push this repository to GitHub (`main` branch).
-2. Open **Settings → Pages** in your GitHub repository.
-3. Under **Build and deployment → Source**, select **GitHub Actions**.
-4. Your Mathematics Lab will build and publish automatically.
+```bash
+git init
+git add .
+git commit -m "Deploy Mathematics Lab 2.0"
+git branch -M main
+git remote add origin https://github.com/NeuroAvi67/MathLab.git
+git push -u origin main
+```
+
+Then in GitHub:
+
+1. Open **`https://github.com/NeuroAvi67/MathLab/settings/pages`**.
+2. Under **Build and deployment → Source**, choose **GitHub Actions**.
+3. Wait for the **Deploy Mathematics Lab 2.0 to GitHub Pages** workflow to finish, then visit **`https://neuroavi67.github.io/MathLab/`**.
+
+## Optional Server-Side Gemini AI Tutor (`POST /api/tutor/ask`)
+
+- On static GitHub Pages, the **ASK Tutor** uses the built-in deterministic step engine, 6 explanation modes, and interactive SVG visuals directly in the browser with no API key required.
+- For live conversational Gemini follow-ups via `server.ts`, host the Node.js server (`npm run build && npm start`) on a backend platform (such as Google Cloud Run or AI Studio) and set `GEMINI_API_KEY` strictly in your **server environment Secrets** — never commit API keys to GitHub or expose them in client code.
